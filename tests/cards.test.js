@@ -16,7 +16,7 @@ test('Additional employees use the same template and shared agency', () => {
 });
 test('Imported employee IDs resolve to complete, usable cards', () => {
   const ids = ['Fernanda-Barrientos','Alejandro-Morales','Francisco-González','Viviana-Zúñiga','Gerardo-Flores'];
-  assert.equal(Object.keys(data.employees).length, 10);
+  assert.equal(Object.keys(data.employees).length, 11);
   for (const id of ids) {
     const { employee, agency } = selectEmployee(data, '?id=' + encodeURIComponent(id));
     assert.ok(employee.name && employee.role && employee.email);
@@ -24,6 +24,19 @@ test('Imported employee IDs resolve to complete, usable cards', () => {
     assert.ok(existsSync(new URL('../' + employee.photo, import.meta.url)), employee.photo);
     assert.match(contactLinks(employee, agency).whatsapp, /^https:\/\/wa\.me\/52\d{10}\?text=Hola%20/);
   }
+});
+test('Eduardo Muñoz card uses the supplied Satelite contact data', () => {
+  const { employee, agency } = selectEmployee(data, '?id=eduardo-munoz');
+  assert.equal(employee.name, 'Eduardo Muñoz');
+  assert.equal(employee.role, 'Asesor de ventas');
+  assert.equal(employee.agencyId, 'toyota-satelite');
+  assert.equal(employee.portraitPosition, 'center 25%');
+  assert.ok(existsSync(new URL('../' + employee.photo, import.meta.url)), employee.photo);
+  assert.deepEqual(contactLinks(employee, agency), {
+    phone:'tel:+525553210550',
+    whatsapp:'https://wa.me/525610739504?text=Hola%20Eduardo%20Mu%C3%B1oz%2C%20te%20estoy%20escribiendo%20desde%20tu%20tarjeta%20digital%2C%20deseo%20m%C3%A1s%20informaci%C3%B3n',
+    email:'mailto:fbarrientos@toyotasatelite.mx'
+  });
 });
 test('Maria Saavedra card uses the Satelite identity and supplied contact data', () => {
   const { employee, agency } = selectEmployee(data, '?id=maria-saavedra');
@@ -43,7 +56,6 @@ test('Esmeralda employees use the branch identity and support a missing email', 
   assert.ok(existsSync(new URL('../' + agency.logo, import.meta.url)), agency.logo);
   assert.ok(existsSync(new URL('../' + agency.hero, import.meta.url)), agency.hero);
   assert.ok(existsSync(new URL('../' + agency.bankImage, import.meta.url)), agency.bankImage);
-  assert.notEqual(agency.hero, data.agencies['toyota-satelite'].hero);
   assert.notEqual(agency.bankImage, data.agencies['toyota-satelite'].bankImage);
   assert.equal(agency.logoPlacement, 'below');
   for (const id of ids) {

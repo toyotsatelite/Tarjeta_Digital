@@ -97,6 +97,16 @@
       "email": "gflores@toyotasatelite.mx",
       "photo": "assets/empleados/sin-foto.svg"
     },
+    "eduardo-munoz": {
+      "name": "Eduardo Muñoz",
+      "role": "Asesor de ventas",
+      "agencyId": "toyota-satelite",
+      "phone": "5553210550",
+      "whatsapp": "5610739504",
+      "email": "fbarrientos@toyotasatelite.mx",
+      "photo": "assets/empleados/eduardo-munoz.webp",
+      "portraitPosition": "center 25%"
+    },
     "maria-saavedra": {
       "name": "Maria de Lourdes Saavedra Rodriguez",
       "role": "Asesor de ventas nuevos",
